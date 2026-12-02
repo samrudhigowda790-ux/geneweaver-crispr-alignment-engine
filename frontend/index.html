@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -18,81 +19,122 @@
             <h1>DNA Sequence <span>Alignment</span></h1>
             <p class="subtitle">Compare DNA sequences, identify mismatches and explore alignment scores.</p>
         </section>
-<section class="workspace upload-workspace">
-    <div class="section-heading">
-        <h2>Upload FASTA File</h2>
-        <span>Import DNA sequences</span>
-    </div>
 
-    <div class="upload-area">
-        <input
-            type="file"
-            id="fastaFile"
-            accept=".fasta,.fa,.fna"
-        >
-        <button id="uploadButton" onclick="uploadFasta()">
-            Upload and Parse
-        </button>
-    </div>
-
-    <p id="uploadMessage" class="message"></p>
-
-    <div id="fastaPreview" class="hidden">
-        <h3>Parsed Sequences</h3>
-        <p id="sequenceCount"></p>
-
-        <div class="sequence-grid">
-            <div>
-                <label for="referenceSelect">REFERENCE</label>
-                <select id="referenceSelect"></select>
+        <!-- FASTA Upload -->
+        <section class="workspace upload-workspace">
+            <div class="section-heading">
+                <h2>Upload FASTA File</h2>
+                <span>Import DNA sequences</span>
             </div>
 
-            <div>
-                <label for="targetSelect">TARGET</label>
-                <select id="targetSelect"></select>
+            <div class="upload-area">
+                <input
+                    type="file"
+                    id="fastaFile"
+                    accept=".fasta,.fa,.fna"
+                >
+                <button id="uploadButton" onclick="uploadFasta()">
+                    Upload and Parse
+                </button>
             </div>
-        </div>
 
-        <button id="useSequencesButton" onclick="useSelectedSequences()">
-            Use Selected Sequences
-        </button>
+            <p id="uploadMessage" class="message"></p>
 
-        <div id="sequenceList"></div>
-    </div>
-</section>
+            <div id="fastaPreview" class="hidden">
+                <h3>Parsed Sequences</h3>
+                <p id="sequenceCount"></p>
 
+                <div class="sequence-grid">
+                    <div>
+                        <label for="referenceSelect">REFERENCE</label>
+                        <select id="referenceSelect"></select>
+                    </div>
 
-<section class="workspace">
-    <div class="section-heading">
-        <h2>PAM Site Detection</h2>
-        <span>Scan both DNA strands</span>
-    </div>
+                    <div>
+                        <label for="targetSelect">TARGET</label>
+                        <select id="targetSelect"></select>
+                    </div>
+                </div>
 
-    <label for="pamSequence">DNA SEQUENCE</label>
-    <textarea id="pamSequence"
-        placeholder="Enter DNA sequence..."
-        spellcheck="false"></textarea>
+                <button id="useSequencesButton" onclick="useSelectedSequences()">
+                    Use Selected Sequences
+                </button>
 
-    <div class="settings">
-        <div>
-            <label for="pamPattern">PAM Pattern</label>
-            <input id="pamPattern" type="text" value="NGG">
-        </div>
-    </div>
+                <div id="sequenceList"></div>
+            </div>
+        </section>
 
-    <button id="pamButton" onclick="scanPamSites()">
-        Detect PAM Sites
-    </button>
+        <!-- PAM Site Detection -->
+        <section class="workspace">
+            <div class="section-heading">
+                <h2>PAM Site Detection</h2>
+                <span>Scan both DNA strands</span>
+            </div>
 
-    <p id="pamMessage" class="message"></p>
+            <label for="pamSequence">DNA SEQUENCE</label>
+            <textarea id="pamSequence"
+                placeholder="Enter DNA sequence..."
+                spellcheck="false"></textarea>
 
-    <div id="pamResults" class="alignment-card hidden">
-        <h3>PAM Detection Results</h3>
-        <p id="pamCount"></p>
-        <pre id="pamOutput"></pre>
-    </div>
-</section>
+            <div class="settings">
+                <div>
+                    <label for="pamPattern">PAM Pattern</label>
+                    <input id="pamPattern" type="text" value="NGG">
+                </div>
+            </div>
 
+            <button id="pamButton" onclick="scanPamSites()">
+                Detect PAM Sites
+            </button>
+
+            <p id="pamMessage" class="message"></p>
+
+            <div id="pamResults" class="alignment-card hidden">
+                <h3>PAM Detection Results</h3>
+                <p id="pamCount"></p>
+                <pre id="pamOutput"></pre>
+            </div>
+        </section>
+
+        <!-- Protospacer Detection -->
+        <section class="workspace">
+            <div class="section-heading">
+                <h2>Protospacer Detection</h2>
+                <span>Identify CRISPR target sequences</span>
+            </div>
+
+            <label for="protospacerSequence">DNA SEQUENCE</label>
+            <textarea
+                id="protospacerSequence"
+                placeholder="Enter DNA sequence..."
+                spellcheck="false"></textarea>
+
+            <div class="settings">
+                <div>
+                    <label for="protospacerPam">PAM Pattern</label>
+                    <input id="protospacerPam" type="text" value="NGG">
+                </div>
+
+                <div>
+                    <label for="protospacerLength">Protospacer Length</label>
+                    <input id="protospacerLength" type="number" value="20" min="1">
+                </div>
+            </div>
+
+            <button id="protospacerButton" onclick="scanProtospacers()">
+                Detect Protospacers
+            </button>
+
+            <p id="protospacerMessage" class="message"></p>
+
+            <div id="protospacerResults" class="alignment-card hidden">
+                <h3>Protospacer Detection Results</h3>
+                <p id="protospacerCount"></p>
+                <pre id="protospacerOutput"></pre>
+            </div>
+        </section>
+
+        <!-- Sequence Alignment -->
         <section class="workspace">
             <div class="section-heading">
                 <h2>Sequence Input</h2>
@@ -104,6 +146,7 @@
                     <label for="sequenceA">REFERENCE SEQUENCE</label>
                     <textarea id="sequenceA" placeholder="Enter reference DNA sequence..." spellcheck="false">ATCG</textarea>
                 </div>
+
                 <div class="input-card">
                     <label for="sequenceB">TARGET SEQUENCE</label>
                     <textarea id="sequenceB" placeholder="Enter target DNA sequence..." spellcheck="false">ATGG</textarea>
@@ -115,10 +158,12 @@
                     <label for="match">Match score</label>
                     <input id="match" type="number" value="2">
                 </div>
+
                 <div>
                     <label for="mismatch">Mismatch penalty</label>
                     <input id="mismatch" type="number" value="-1">
                 </div>
+
                 <div>
                     <label for="gap">Gap penalty</label>
                     <input id="gap" type="number" value="-2">
@@ -129,6 +174,7 @@
             <p id="message" class="message"></p>
         </section>
 
+        <!-- Alignment Results -->
         <section id="results" class="results hidden">
             <div class="section-heading">
                 <h2>Alignment Results</h2>
@@ -136,21 +182,35 @@
             </div>
 
             <div class="metrics">
-                <div class="metric"><span>ALIGNMENT SCORE</span><strong id="score">-</strong></div>
-                <div class="metric"><span>MISMATCH COUNT</span><strong id="mismatchCount">-</strong></div>
-                <div class="metric"><span>GAP COUNT</span><strong id="gapCount">-</strong></div>
+                <div class="metric">
+                    <span>ALIGNMENT SCORE</span>
+                    <strong id="score">-</strong>
+                </div>
+
+                <div class="metric">
+                    <span>MISMATCH COUNT</span>
+                    <strong id="mismatchCount">-</strong>
+                </div>
+
+                <div class="metric">
+                    <span>GAP COUNT</span>
+                    <strong id="gapCount">-</strong>
+                </div>
             </div>
 
             <div class="alignment-card">
                 <h3>Aligned Sequences</h3>
+
                 <div class="sequence-output">
                     <span>Reference</span>
                     <code id="alignedA"></code>
                 </div>
+
                 <div class="sequence-output">
                     <span>Target</span>
                     <code id="alignedB"></code>
                 </div>
+
                 <p id="positions"></p>
             </div>
         </section>

@@ -221,3 +221,59 @@ async function scanPamSites() {
         message.textContent = error.message;
     }
 }
+
+async function scanProtospacers() {
+    const sequence = document.getElementById("protospacerSequence").value.trim();
+    const pamPattern = document.getElementById("protospacerPam").value.trim();
+    const length = Number(document.getElementById("protospacerLength").value);
+
+    const message = document.getElementById("protospacerMessage");
+    const results = document.getElementById("protospacerResults");
+    const count = document.getElementById("protospacerCount");
+    const output = document.getElementById("protospacerOutput");
+
+    results.classList.add("hidden");
+    count.textContent = "";
+    output.textContent = "";
+
+    if (!sequence) {
+        message.textContent = "Please enter a DNA sequence.";
+        return;
+    }
+
+    if (!Number.isInteger(length) || length <= 0) {
+        message.textContent = "Please enter a valid protospacer length.";
+        return;
+    }
+
+    message.textContent = "Detecting protospacers...";
+
+    try {
+        const response = await fetch("/api/protospacers", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                sequence: sequence,
+                pam_pattern: pamPattern,
+                protospacer_length: length
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Protospacer detection failed.");
+        }
+
+        message.textContent = "Protospacer detection completed.";
+        count.textContent = `Found ${data.site_count} protospacer(s).`;
+        output.textContent = JSON.stringify(data.protospacers, null, 2);
+
+        results.classList.remove("hidden");
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+}
