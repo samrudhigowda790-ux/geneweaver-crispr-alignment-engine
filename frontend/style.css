@@ -127,3 +127,43 @@ footer { padding: 35px 0; text-align: center; color: #71869a; font-size: 12px; }
     .metrics { grid-template-columns: 1fr; }
     .workspace { padding: 18px; }
 }
+/* Protospacer result cards */
+.protospacer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.protospacer-card {
+    padding: 18px;
+    border: 1px solid #344054;
+    border-radius: 12px;
+    background: #161d2b;
+}
+
+.protospacer-card h4 {
+    margin: 0 0 14px;
+}
+
+.protospacer-sequence {
+    display: block;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border-radius: 8px;
+    background: #202b3d;
+    color: #8be9fd;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.protospacer-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.protospacer-details p {
+    margin: 4px 0;
+    font-size: 13px;
+}

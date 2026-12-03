@@ -269,7 +269,26 @@ async function scanProtospacers() {
 
         message.textContent = "Protospacer detection completed.";
         count.textContent = `Found ${data.site_count} protospacer(s).`;
-        output.textContent = JSON.stringify(data.protospacers, null, 2);
+        if (data.protospacers.length === 0) {
+    output.textContent = "No valid protospacers found.";
+} else {
+    output.innerHTML = data.protospacers.map((item, index) => `
+        <div class="protospacer-card">
+            <h4>Target ${index + 1}</h4>
+
+            <p><strong>Protospacer:</strong></p>
+            <code class="protospacer-sequence">${item.protospacer_sequence}</code>
+
+            <div class="protospacer-details">
+                <p><strong>Start:</strong> ${item.protospacer_start}</p>
+                <p><strong>End:</strong> ${item.protospacer_end}</p>
+                <p><strong>PAM:</strong> ${item.pam_sequence}</p>
+                <p><strong>PAM Position:</strong> ${item.pam_position}</p>
+                <p><strong>Strand:</strong> ${item.strand === "+" ? "Forward (+)" : "Reverse (-)"}</p>
+            </div>
+        </div>
+    `).join("");
+}
 
         results.classList.remove("hidden");
 
