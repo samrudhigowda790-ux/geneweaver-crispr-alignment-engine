@@ -167,3 +167,150 @@ footer { padding: 35px 0; text-align: center; color: #71869a; font-size: 12px; }
     margin: 4px 0;
     font-size: 13px;
 }
+/* Day 21 - Dashboard UI improvements */
+
+/* Consistent section spacing */
+.workspace {
+    margin-bottom: 24px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.workspace:hover {
+    border-color: #356078;
+}
+
+/* Improved hero section */
+.hero {
+    padding: 75px 0 45px;
+}
+
+.hero .subtitle {
+    max-width: 650px;
+    font-size: 15px;
+}
+
+/* Better input appearance */
+textarea,
+input,
+select {
+    font-family: inherit;
+}
+
+textarea:focus,
+.settings input:focus,
+select:focus {
+    outline: 1px solid #18b8a6;
+    border-color: #18b8a6;
+}
+
+/* Improved buttons */
+button {
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Improved section headings */
+.section-heading {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #26394d;
+}
+
+/* Improved alignment results */
+.results {
+    margin-bottom: 24px;
+}
+
+.metric {
+    transition: border-color 0.2s ease;
+}
+
+.metric:hover {
+    border-color: #18b8a6;
+}
+
+/* Improved protospacer cards */
+.protospacer-card {
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.protospacer-card:hover {
+    border-color: #18b8a6;
+    transform: translateY(-2px);
+}
+
+/* Better mobile layout */
+@media (max-width: 650px) {
+    .navbar {
+        padding: 0 5%;
+        height: 64px;
+    }
+
+    .hero {
+        padding: 45px 0 30px;
+    }
+
+    .workspace {
+        margin-bottom: 18px;
+    }
+
+    .protospacer-details {
+        grid-template-columns: 1fr;
+    }
+}
+/* Day 21 - PAM Detection Result Cards */
+
+#pamOutput {
+    white-space: normal;
+    padding: 0;
+    margin-top: 18px;
+    font-family: inherit;
+}
+
+.pam-card {
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 1px solid #344054;
+    border-radius: 12px;
+    background: #161d2b;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pam-card:hover {
+    border-color: #18b8a6;
+    transform: translateY(-2px);
+}
+
+.pam-card h4 {
+    margin: 0 0 14px;
+    color: #40d7c0;
+}
+
+.pam-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.pam-details p {
+    margin: 4px 0;
+    color: #91a6b9;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.pam-details strong {
+    color: #e8eef7;
+}
+
+@media (max-width: 650px) {
+    .pam-details {
+        grid-template-columns: 1fr;
+    }
+}

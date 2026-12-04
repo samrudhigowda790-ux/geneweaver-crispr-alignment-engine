@@ -214,7 +214,39 @@ async function scanPamSites() {
         message.textContent = "PAM scan completed.";
         count.textContent = `Found ${data.site_count} PAM site(s).`;
 
-        output.textContent = JSON.stringify(data.pam_sites, null, 2);
+        if (data.pam_sites.length === 0) {
+    output.textContent = "No PAM sites found.";
+} else {
+    output.replaceChildren();
+
+    data.pam_sites.forEach((site, index) => {
+        const card = document.createElement("div");
+        card.className = "pam-card";
+
+        const heading = document.createElement("h4");
+        heading.textContent = `PAM Site ${index + 1}`;
+
+        const details = document.createElement("div");
+        details.className = "pam-details";
+
+        Object.entries(site).forEach(([key, value]) => {
+            const item = document.createElement("p");
+
+            const label = document.createElement("strong");
+            label.textContent =
+                key.replaceAll("_", " ").replace(/\b\w/g, char => char.toUpperCase()) + ": ";
+
+            const result = document.createElement("span");
+            result.textContent = String(value);
+
+            item.append(label, result);
+            details.appendChild(item);
+        });
+
+        card.append(heading, details);
+        output.appendChild(card);
+    });
+}
         results.classList.remove("hidden");
 
     } catch (error) {
