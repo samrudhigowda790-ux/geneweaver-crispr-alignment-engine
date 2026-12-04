@@ -314,3 +314,85 @@ button:active {
         grid-template-columns: 1fr;
     }
 }
+/* Day 21 - Alignment Base Highlighting */
+
+#alignedA span,
+#alignedB span {
+    display: inline-block;
+    min-width: 15px;
+    padding: 3px 1px;
+    text-align: center;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+#alignedA .match,
+#alignedB .match {
+    color: #40d7c0;
+    background: rgba(64, 215, 192, 0.12);
+}
+
+#alignedA .mismatch,
+#alignedB .mismatch {
+    color: #ff7373;
+    background: rgba(255, 115, 115, 0.18);
+}
+
+#alignedA .gap,
+#alignedB .gap {
+    color: #f5bd62;
+    background: rgba(245, 189, 98, 0.15);
+}
+/* Day 21 - Alignment Summary */
+
+.alignment-summary {
+    margin-top: 24px;
+    padding: 22px;
+    background: #161d2b;
+    border: 1px solid #344054;
+    border-radius: 12px;
+}
+
+.alignment-summary h3 {
+    color: #40d7c0;
+    margin: 0 0 16px;
+}
+
+.alignment-summary p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    margin: 0;
+    border-bottom: 1px solid #29384b;
+    color: #91a6b9;
+}
+
+.alignment-summary p:last-child {
+    border-bottom: none;
+}
+
+.alignment-summary strong {
+    color: #40d7c0;
+}
+/* Day 21 - CSV Export Button */
+
+.export-button {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #40d7c0;
+    color: #08111e;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.export-button:hover {
+    background: #29bba7;
+    transform: translateY(-2px);
+}
