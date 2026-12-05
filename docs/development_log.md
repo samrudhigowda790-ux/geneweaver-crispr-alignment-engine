@@ -446,7 +446,8 @@ Protospacer Detection frontend integration completed and tested.
 
 ### Status
 Protospacer Detection results display improved and tested.
-Day 21 – December 4, 2026
+
+## Day 21 – December 4, 2026
 Today's Work Completed
 - Improved dashboard spacing, layout and hover effects.
 - Improved responsive styling for mobile screens.
@@ -466,3 +467,45 @@ Next Steps
 - Add CSV export for alignment results.
 - Improve input validation and error handling.
 - Run the complete test suite.
+
+## Day 22 – December 5, 2026
+
+### Work Completed
+- Verified that December 4 frontend changes were successfully pushed to GitHub.
+- Verified actual `/api/align` response fields and alignment output.
+- Tested Needleman–Wunsch alignment with sequences requiring a gap.
+- Confirmed that the frontend correctly displays actual aligned sequences and highlights gaps.
+- Verified alignment score, mismatch count, gap count and alignment summary.
+- Tested invalid DNA input validation.
+- Verified FASTA upload and selection of all three sample sequences.
+- Tested PAM detection and verified sequence, position and strand details.
+- Tested forward-strand protospacer detection.
+- Tested reverse-strand protospacer detection.
+- Verified CSV export and inspected the downloaded alignment results file.
+
+### Testing
+- Alignment with gap: Passed.
+- Invalid DNA input validation: Passed.
+- FASTA upload and sequence selection: Passed.
+- PAM detection: Passed.
+- Forward-strand protospacer detection: Passed.
+- Reverse-strand protospacer detection: Passed.
+- CSV export: Passed.
+- Full automated test suite: 85 passed, 0 failed.
+- Test execution time: 0.78 seconds.
+- One existing Starlette/httpx deprecation warning observed.
+
+### Git Verification
+- Branch: main.
+- December 4 frontend commit: b56da02.
+- Remote synchronization verified before today's documentation changes.
+- Today's development log changes are pending commit and push.
+
+### Status
+Core alignment, FASTA, PAM detection, protospacer detection, input validation and CSV export workflows successfully verified. All 85 automated tests passed.
+
+### Next Steps
+- Review and update README and project documentation.
+- Verify repository cleanliness.
+- Commit and push Day 22 documentation and remaining work.
+- Prepare final project presentation and demonstration.
