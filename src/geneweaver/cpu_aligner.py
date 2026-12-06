@@ -1,5 +1,11 @@
 ﻿from dataclasses import dataclass
 
+from geneweaver.config import (
+    DEFAULT_MATCH_SCORE,
+    DEFAULT_MISMATCH_PENALTY,
+    DEFAULT_GAP_PENALTY,
+)
+
 VALID_DNA_BASES = set("ACGTRYSWKMBDHVN")
 
 @dataclass(frozen=True)
@@ -13,9 +19,9 @@ class AlignmentResult:
 def align_sequences(
     sequence_a,
     sequence_b,
-    match_score=2,
-    mismatch_penalty=-1,
-    gap_penalty=-2
+    match_score=DEFAULT_MATCH_SCORE,
+    mismatch_penalty=DEFAULT_MISMATCH_PENALTY,
+    gap_penalty=DEFAULT_GAP_PENALTY
 ):
     """
     Perform global DNA sequence alignment using Needleman-Wunsch.

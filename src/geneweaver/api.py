@@ -1,4 +1,14 @@
 ﻿from pathlib import Path
+from geneweaver.config import (
+    APP_TITLE,
+    APP_VERSION,
+    APP_NAME,
+    DEFAULT_MATCH_SCORE,
+    DEFAULT_MISMATCH_PENALTY,
+    DEFAULT_GAP_PENALTY,
+    MAX_FASTA_SIZE,
+    ALLOWED_FASTA_EXTENSIONS,
+)
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -17,9 +27,9 @@ from geneweaver.pam_recognition import (
 )
 
 app = FastAPI(
-    title="GeneWeaver API",
+    title=APP_TITLE,
     description="DNA sequence alignment and scoring API",
-    version="1.0.0"
+    version=APP_VERSION
 )
 
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
@@ -38,9 +48,9 @@ def homepage():
 class AlignmentRequest(BaseModel):
     sequence_a: str = Field(min_length=1)
     sequence_b: str = Field(min_length=1)
-    match_score: int = 2
-    mismatch_penalty: int = -1
-    gap_penalty: int = -2
+    match_score: int = DEFAULT_MATCH_SCORE
+    mismatch_penalty: int = DEFAULT_MISMATCH_PENALTY
+    gap_penalty: int = DEFAULT_GAP_PENALTY
 
 class PamRequest(BaseModel):
     sequence: str = Field(min_length=1)
@@ -55,7 +65,7 @@ class ProtospacerRequest(BaseModel):
 def health_check():
     return {
         "status": "healthy",
-        "application": "GeneWeaver"
+        "application": APP_NAME
     }
 
 @app.post("/api/pam")
@@ -126,11 +136,11 @@ def perform_alignment(request: AlignmentRequest):
 
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error))
-MAX_FASTA_SIZE = 5 * 1024 * 1024  # 5 MB
+
 
 @app.post("/api/fasta")
 async def upload_fasta(file: UploadFile = File(...)):
-    allowed_extensions = {".fasta", ".fa", ".fna"}
+    allowed_extensions = ALLOWED_FASTA_EXTENSIONS
 
     extension = Path(file.filename or "").suffix.lower()
 

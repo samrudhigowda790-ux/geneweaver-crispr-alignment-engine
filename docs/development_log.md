@@ -509,3 +509,26 @@ Core alignment, FASTA, PAM detection, protospacer detection, input validation an
 - Verify repository cleanliness.
 - Commit and push Day 22 documentation and remaining work.
 - Prepare final project presentation and demonstration.
+
+## Day 23 – Centralized Configuration and API Verification (December 6, 2026)
+
+### Work Completed
+- Created centralized application configuration in `config.py`.
+- Defined application details, default alignment scores, FASTA upload size limit, and supported FASTA extensions.
+- Updated the CPU aligner to use centralized default scoring values.
+- Updated the FastAPI application to use centralized configuration settings.
+- Verified API health, alignment, FASTA upload, PAM detection, and protospacer detection.
+- Tested both forward and reverse strand protospacer detection.
+- Verified invalid DNA sequences and unsupported FASTA file formats are rejected.
+
+### Testing
+- Full test suite: 85 passed.
+- Manually verified API endpoints through Swagger UI.
+- Alignment score and verified score both returned 14.
+- FASTA upload successfully parsed 3 sequences.
+- PAM detection identified AGG at position 21.
+- Forward and reverse protospacer detection returned expected results.
+
+### Status
+- Centralized configuration implemented.
+- API endpoints manually verified.
