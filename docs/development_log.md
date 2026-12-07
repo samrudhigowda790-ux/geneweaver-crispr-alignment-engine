@@ -532,3 +532,31 @@ Core alignment, FASTA, PAM detection, protospacer detection, input validation an
 ### Status
 - Centralized configuration implemented.
 - API endpoints manually verified.
+
+
+## Day 24 – CPU and Dask Performance Benchmarking (December 7, 2026)
+
+### Work Completed
+- Enhanced the existing CPU benchmark to compare sequential CPU alignment with Dask batch scheduling.
+- Tested batch sizes of 8, 32, and 64 sequence pairs.
+- Tested sequence lengths of 25, 50, 100, and 200 bases.
+- Performed 5 timing repetitions for each benchmark configuration.
+- Added correctness verification to ensure CPU and Dask return identical alignment results.
+- Generated and saved benchmark results in `reports/cpu_dask_benchmark.json`.
+
+### Benchmark Findings
+- All 12 benchmark configurations passed correctness verification.
+- Dask produced identical alignment results to sequential CPU execution.
+- Dask did not outperform sequential CPU execution in the tested workloads.
+- Performance approached CPU execution time for larger sequences.
+- Best observed Dask speedup was approximately 0.96x in the latest run.
+
+### Testing
+- Full test suite: 85 passed.
+- One existing Starlette/httpx deprecation warning.
+- Benchmark completed successfully for all configurations.
+
+### Status
+- CPU vs Dask benchmarking implemented.
+- Correctness checks added.
+- Benchmark report generated.
