@@ -583,3 +583,27 @@ Core alignment, FASTA, PAM detection, protospacer detection, input validation an
 - Benchmark visualization completed.
 - Graphs saved successfully.
 - Full project test verification pending.
+
+## Day 26 — Architecture and Testing Documentation (December 9, 2026)
+
+### Work Completed
+- Inspected the backend Python modules and their responsibilities.
+- Verified frontend-to-backend API communication.
+- Documented the system architecture in `docs/architecture.md`.
+- Documented backend module responsibilities and application workflows.
+- Documented API endpoints and frontend request flow.
+- Recorded the current CPU, Dask and GPU implementation status.
+- Created `docs/testing_strategy.md`.
+- Documented module-level tests, API verification and benchmark testing.
+- Recorded known limitations and possible future improvements.
+
+### Documentation Verification
+- Verified the architecture document is saved correctly.
+- Verified the testing strategy document is saved correctly.
+- Confirmed that the Dask scheduler is separate from the current FastAPI endpoints.
+- Confirmed that GPU acceleration is not part of the verified working implementation.
+
+### Status
+- Architecture documentation completed.
+- Testing strategy documentation completed.
+- Final documentation and test verification pending.
