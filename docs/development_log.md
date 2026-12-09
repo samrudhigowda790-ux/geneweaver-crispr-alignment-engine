@@ -560,3 +560,26 @@ Core alignment, FASTA, PAM detection, protospacer detection, input validation an
 - CPU vs Dask benchmarking implemented.
 - Correctness checks added.
 - Benchmark report generated.
+
+## Day 25 — Benchmark Visualization
+
+### Work Completed
+- Created `benchmarks/plot_benchmark.py` to visualize CPU and Dask benchmark results.
+- Generated an execution-time comparison graph for batch sizes 8, 32 and 64.
+- Generated a speedup comparison graph for different sequence lengths.
+- Used the existing `reports/cpu_dask_benchmark.json` results.
+- Added Matplotlib to `requirements.txt`.
+
+### Generated Reports
+- `reports/cpu_dask_execution_times.png`
+- `reports/cpu_dask_speedup.png`
+
+### Observations
+- CPU execution was faster than Dask in all 12 benchmark configurations.
+- Dask performance approached CPU performance for larger sequence lengths.
+- Both graphs were generated and visually verified.
+
+### Status
+- Benchmark visualization completed.
+- Graphs saved successfully.
+- Full project test verification pending.

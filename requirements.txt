@@ -8,3 +8,4 @@ fastapi
 uvicorn
 httpx
 python-multipart
+matplotlib>=3.8
