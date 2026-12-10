@@ -183,7 +183,6 @@ python -m pytest -q
 
 - Total tests passed: 85
 - Failed tests: 0
-- Execution time: 0.78 seconds
 - One existing Starlette/httpx deprecation warning.
 
 ## Development Status
@@ -205,7 +204,7 @@ python -m pytest -q
 ### Known Limitations
 - CUDA/GPU alignment has not been verified as functional.
 - The current verified alignment implementation uses the CPU.
-- Dask-based batch scheduling is implemented, but performance improvements should not be claimed without benchmark evidence.
+- Dask-based batch scheduling is implemented as a separate module and is not currently integrated with the FastAPI endpoints. Benchmarks showed that Dask was slower than sequential CPU execution for all tested configurations.
 - One existing Starlette/httpx deprecation warning remains in the test environment.
 
 ## Testing and Validation
